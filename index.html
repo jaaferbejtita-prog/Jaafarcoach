@@ -5,9 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Jaafar Fit</title>
   <meta name="description" content="كوتشينغ أونلاين شخصي مع جعفر: تدريب، تغذية، ومتابعة مبنية على هدفك وروتينك.">
-  <meta name="theme-color" content="#071a2a">
+  <meta name="theme-color" content="#2A0410">
   <meta name="robots" content="index,follow">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23071a2a' stroke='%23d9b96e' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-size='23' font-weight='900' fill='%23f7f3e9'%3EJF%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://jaaferbejtita-prog.github.io/Jaafarcoach/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jaafar Fit">
+  <meta property="og:locale" content="ar_MA">
+  <meta property="og:url" content="https://jaaferbejtita-prog.github.io/Jaafarcoach/">
+  <meta property="og:title" content="Jaafar Fit — كوتشينغ أونلاين">
+  <meta property="og:description" content="كوتشينغ أونلاين شخصي مع جعفر: تدريب، تغذية، ومتابعة مبنية على هدفك وروتينك.">
+  <meta property="og:image" content="https://jaaferbejtita-prog.github.io/Jaafarcoach/jaafar-portrait.jpg">
+  <meta property="og:image:width" content="1085">
+  <meta property="og:image:height" content="1450">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%235A0A1C' stroke='%23FBE89A' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-size='23' font-weight='900' fill='%23FBE89A'%3EJF%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -18,13 +29,15 @@
 
   <header class="site-header">
     <a class="logo" href="#top" aria-label="Jaafar Fit" dir="ltr"><span class="logo-mark" aria-hidden="true"><span>J</span><i>F</i></span><span class="logo-word">JAAFAR <i>FIT</i></span></a>
-    <nav aria-label="Primary navigation">
+    <nav id="primary-nav" aria-label="Primary navigation">
       <a href="#coaching" data-ar="الخدمة" data-en="Coaching">الخدمة</a>
       <a href="#results" data-ar="النتائج" data-en="Results">النتائج</a>
+      <a href="#faq" data-ar="الأسئلة" data-en="FAQ">الأسئلة</a>
       <a href="#apply" data-ar="التسجيل" data-en="Apply">التسجيل</a>
     </nav>
     <div class="header-actions">
       <button id="language" type="button" aria-label="Switch to English">EN</button>
+      <button id="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="القائمة" data-aria-ar="القائمة" data-aria-en="Menu"><span></span><span></span><span></span></button>
       <a class="button button-small" href="#apply"><span data-ar="قدّم طلبك" data-en="APPLY NOW">قدّم طلبك</span><span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -63,7 +76,7 @@
 
       <div class="coaching-grid">
         <figure class="coach-card">
-          <img src="./jaafar-training.jpg" width="1536" height="864" alt="جعفر أثناء التدريب" data-alt-ar="جعفر أثناء التدريب" data-alt-en="Jaafar during training" loading="lazy">
+          <img src="./jaafar-training.jpg" width="1536" height="864" alt="جعفر أثناء التدريب" data-alt-ar="جعفر أثناء التدريب" data-alt-en="Jaafar during training" loading="lazy" decoding="async">
           <figcaption>
             <span data-ar="أنا جعفر" data-en="I'M JAAFAR">أنا جعفر</span>
             <p data-ar="كنوجد ليك الطريق اللي يناسب الهدف والوقت ديالك، سواء بغيتي متابعة معايا أو برنامج تتمرن به بوحدك." data-en="I shape a path around your goal and schedule, whether you want coaching together or a plan to follow on your own.">كنوجد ليك الطريق اللي يناسب الهدف والوقت ديالك، سواء بغيتي متابعة معايا أو برنامج تتمرن به بوحدك.</p>
@@ -105,8 +118,8 @@
         <p data-ar="هاد الصور كتوثق مراحل مختلفة من الرحلة ديالي. التغيير جا مع الوقت، التدريب المنتظم، التغذية الواقعية والاستمرارية." data-en="These photos document different stages of my own journey. The change came through time, consistent training, practical nutrition and patience.">هاد الصور كتوثق مراحل مختلفة من الرحلة ديالي. التغيير جا مع الوقت، التدريب المنتظم، التغذية الواقعية والاستمرارية.</p>
       </div>
       <div class="transformation">
-        <div class="result-group before-group"><div class="result-title"><span data-ar="قبل" data-en="BEFORE">قبل</span><small data-ar="نقطة البداية" data-en="THE START">نقطة البداية</small></div><div class="result-grid"><img src="./result-before-1.jpg" alt="صورة من بداية رحلة جعفر الرياضية من الخلف" data-alt-ar="صورة من بداية رحلة جعفر الرياضية من الخلف" data-alt-en="Back view from the start of Jaafar's fitness journey" loading="lazy"><img src="./result-before-2.jpg" alt="صورة ثانية من بداية رحلة جعفر الرياضية من الخلف" data-alt-ar="صورة ثانية من بداية رحلة جعفر الرياضية من الخلف" data-alt-en="Second back view from the start of Jaafar's fitness journey" loading="lazy"><img src="./result-before-3.jpg" alt="صورة من بداية رحلة جعفر الرياضية من الأمام" data-alt-ar="صورة من بداية رحلة جعفر الرياضية من الأمام" data-alt-en="Front view from the start of Jaafar's fitness journey" loading="lazy"><img src="./result-before-4.jpg" alt="صورة جانبية من بداية رحلة جعفر الرياضية" data-alt-ar="صورة جانبية من بداية رحلة جعفر الرياضية" data-alt-en="Side view from the start of Jaafar's fitness journey" loading="lazy"></div></div>
-        <div class="result-group after-group"><div class="result-title"><span data-ar="بعد" data-en="AFTER">بعد</span><small data-ar="مرحلة متقدمة" data-en="A LATER STAGE">مرحلة متقدمة</small></div><div class="result-grid"><img class="wide" src="./result-after-1.jpg" alt="جعفر في مرحلة متقدمة من رحلته الرياضية" data-alt-ar="جعفر في مرحلة متقدمة من رحلته الرياضية" data-alt-en="Jaafar at a later stage of his fitness journey" loading="lazy"><img src="./result-after-2.jpg" alt="تطور جعفر البدني داخل القاعة الرياضية" data-alt-ar="تطور جعفر البدني داخل القاعة الرياضية" data-alt-en="Jaafar's physique progress in the gym" loading="lazy"><img src="./result-after-3.jpg" alt="صورة ثانية لتطور جعفر البدني" data-alt-ar="صورة ثانية لتطور جعفر البدني" data-alt-en="Second photo of Jaafar's physique progress" loading="lazy"></div></div>
+        <div class="result-group before-group"><div class="result-title"><span data-ar="قبل" data-en="BEFORE">قبل</span><small data-ar="نقطة البداية" data-en="THE START">نقطة البداية</small></div><div class="result-grid"><img src="./result-before-1.jpg" width="900" height="1200" decoding="async" alt="صورة من بداية رحلة جعفر الرياضية من الخلف" data-alt-ar="صورة من بداية رحلة جعفر الرياضية من الخلف" data-alt-en="Back view from the start of Jaafar's fitness journey" loading="lazy"><img src="./result-before-2.jpg" width="900" height="1200" decoding="async" alt="صورة ثانية من بداية رحلة جعفر الرياضية من الخلف" data-alt-ar="صورة ثانية من بداية رحلة جعفر الرياضية من الخلف" data-alt-en="Second back view from the start of Jaafar's fitness journey" loading="lazy"><img src="./result-before-3.jpg" width="900" height="1200" decoding="async" alt="صورة من بداية رحلة جعفر الرياضية من الأمام" data-alt-ar="صورة من بداية رحلة جعفر الرياضية من الأمام" data-alt-en="Front view from the start of Jaafar's fitness journey" loading="lazy"><img src="./result-before-4.jpg" width="900" height="1200" decoding="async" alt="صورة جانبية من بداية رحلة جعفر الرياضية" data-alt-ar="صورة جانبية من بداية رحلة جعفر الرياضية" data-alt-en="Side view from the start of Jaafar's fitness journey" loading="lazy"></div></div>
+        <div class="result-group after-group"><div class="result-title"><span data-ar="بعد" data-en="AFTER">بعد</span><small data-ar="مرحلة متقدمة" data-en="A LATER STAGE">مرحلة متقدمة</small></div><div class="result-grid"><img class="wide" src="./result-after-1.jpg" width="1400" height="788" decoding="async" alt="جعفر في مرحلة متقدمة من رحلته الرياضية" data-alt-ar="جعفر في مرحلة متقدمة من رحلته الرياضية" data-alt-en="Jaafar at a later stage of his fitness journey" loading="lazy"><img src="./result-after-2.jpg" width="675" height="1200" decoding="async" alt="تطور جعفر البدني داخل القاعة الرياضية" data-alt-ar="تطور جعفر البدني داخل القاعة الرياضية" data-alt-en="Jaafar's physique progress in the gym" loading="lazy"><img src="./result-after-3.jpg" width="675" height="1200" decoding="async" alt="صورة ثانية لتطور جعفر البدني" data-alt-ar="صورة ثانية لتطور جعفر البدني" data-alt-en="Second photo of Jaafar's physique progress" loading="lazy"></div></div>
       </div>
       <p class="results-note" data-ar="النتائج كتختلف من شخص لآخر حسب نقطة البداية، الالتزام، التغذية، النوم وعوامل فردية. الصور تجربة شخصية وماشي وعد بنفس النتيجة." data-en="Results vary by starting point, consistency, nutrition, sleep and individual factors. These photos show a personal journey and are not a promise of identical results.">النتائج كتختلف من شخص لآخر حسب نقطة البداية، الالتزام، التغذية، النوم وعوامل فردية. الصور تجربة شخصية وماشي وعد بنفس النتيجة.</p>
     </section>

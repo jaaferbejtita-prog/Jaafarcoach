@@ -11,7 +11,9 @@ const progress = form.querySelector('.progress i');
 let currentStep = 1;
 let pending = false;
 let feedbackKey = '';
-let applicationId = crypto.randomUUID();
+const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+  : 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+let applicationId = newId();
 
 const words = {
   ar: {
@@ -46,6 +48,9 @@ function translatePage() {
   });
   languageButton.textContent = active === 'ar' ? 'EN' : 'ع';
   languageButton.setAttribute('aria-label', active === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+  document.querySelectorAll('[data-aria-ar][data-aria-en]').forEach(element => {
+    element.setAttribute('aria-label', element.getAttribute(`data-aria-${active}`));
+  });
   updateStep(false);
   if (feedbackKey) showFeedback(feedbackKey);
 }
@@ -84,8 +89,21 @@ languageButton.addEventListener('click', () => {
   const next = lang() === 'ar' ? 'en' : 'ar';
   root.lang = next;
   root.dir = next === 'ar' ? 'rtl' : 'ltr';
+  try { localStorage.setItem('jf-lang', next); } catch {}
   translatePage();
 });
+
+// mobile menu
+const header = document.querySelector('.site-header');
+const menuToggle = document.getElementById('menu-toggle');
+function setMenu(open) {
+  header.classList.toggle('menu-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+}
+menuToggle.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+header.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
+document.addEventListener('click', event => { if (!header.contains(event.target)) setMenu(false); });
 
 form.querySelector('.next').addEventListener('click', () => {
   if (!validateStep(1)) return;
@@ -157,7 +175,7 @@ form.addEventListener('submit', async event => {
       showFeedback(response.status === 429 ? 'rate' : response.status === 400 ? 'invalid' : 'error');
     } else {
       form.reset();
-      applicationId = crypto.randomUUID();
+      applicationId = newId();
       currentStep = 1;
       updateStep(false);
       showFeedback('success');
@@ -173,4 +191,7 @@ form.addEventListener('submit', async event => {
   }
 });
 
+try {
+  if (localStorage.getItem('jf-lang') === 'en') { root.lang = 'en'; root.dir = 'ltr'; }
+} catch {}
 translatePage();
