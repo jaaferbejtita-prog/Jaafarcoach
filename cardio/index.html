@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جدول الكارديو</title>
+<meta name="description" content="جدول الكارديو: 30 دقيقة، 3 مرات فالسيمانة">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a0410">
+<meta name="apple-mobile-web-app-title" content="الكارديو">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../app-icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#3d0613;--deep:#2a0410;--line:#8d3a4e;--ink:#fff;--soft:#efc9d1;--hit:#a9d5fa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Cairo,"Segoe UI",sans-serif;overflow-x:clip}
+header{background:var(--deep);padding:28px max(5vw,16px) 22px}
+.in{max-width:620px;margin:auto}
+h1{margin:0;font-size:clamp(32px,9vw,46px);font-weight:900;line-height:1.2}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:2px 0 14px;color:var(--soft)}
+.sum b{font-size:30px;font-weight:900;color:var(--hit);direction:ltr;white-space:nowrap}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.beat{fill:none;stroke:var(--line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;transition:stroke .3s}
+.beat.on{stroke:var(--hit);stroke-width:4}
+main{padding:22px max(5vw,16px) 36px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+nav strong{font-size:17px;text-align:center}
+nav button{font:700 15px Cairo,"Segoe UI",sans-serif;color:var(--ink);background:none;border:2px solid var(--line);border-radius:22px;min-height:44px;padding:0 16px;white-space:nowrap;cursor:pointer}
+nav button:disabled{opacity:.35;cursor:default}
+.row{display:grid;grid-template-columns:minmax(64px,.8fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.head{border:0;padding:0 0 10px;text-align:center;font-weight:700;color:var(--soft)}
+.wk{font-weight:900;font-size:18px;line-height:1.3}
+.wk small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+.wk.full small{color:var(--hit);font-weight:700}
+.c{justify-self:center;width:min(100%,92px);aspect-ratio:1;border-radius:50%;border:3px solid var(--line);background:none;color:var(--ink);font:700 16px Cairo,"Segoe UI",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s,transform .15s}
+.c:active{transform:scale(.93)}
+.c.today{border-color:#fff}
+.c svg{width:52%;display:none}
+.c[aria-pressed=true]{background:var(--hit);border-color:var(--hit)}
+.c[aria-pressed=true] svg{display:block}
+.c[aria-pressed=true] span{display:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#st{margin:18px 0 0;min-height:24px;font-size:14px;color:var(--soft);text-align:center}
+#tip{margin:14px auto 0;max-width:420px;padding:12px 16px;border-radius:14px;background:var(--deep);font-size:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>جدول الكارديو</h1>
+<div class="sum"><span>30 دقيقة، 3 مرات فالسيمانة</span><b id="n">0 / 12</b></div>
+<svg id="ecg" viewBox="0 0 600 70" aria-hidden="true"></svg>
+</div></header>
+<main><div class="in">
+<nav><button id="prev">السابق</button><strong id="range"></strong><button id="next">التالي</button></nav>
+<div class="row head"><span></span><span>الاثنين</span><span>الأربعاء</span><span>الجمعة</span></div>
+<div id="weeks"></div>
+<p id="st" role="status">ضغط على الدائرة ملي تكمل الحصة</p>
+<p id="tip">زيد هاد الصفحة لشاشة التيليفون هي الأولى، ومن بعد بدا كتعلّم من الأيقونة</p>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i), LS='jf-cardio30', DAYS=['الاثنين','الأربعاء','الجمعة'];
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dm=d=>d.getDate()+'/'+(d.getMonth()+1);
+const utc=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+// Monday of this week, or the next Monday when opened on a weekend.
+const monday=t=>{const g=t.getDay();return new Date(t.getFullYear(),t.getMonth(),t.getDate()+(g===0?1:g===6?2:1-g))};
+let store={};try{store=JSON.parse(localStorage.getItem(LS))||{}}catch{}
+const done=new Set(store.done||[]);
+let start,today,block;
+const day=(w,s)=>new Date(start.getFullYear(),start.getMonth(),start.getDate()+w*7+s*2);
+// The first tick fixes the start week; until then it follows today's date.
+function setup(){const t=new Date();today=key(t);start=store.start?parse(store.start):monday(t);block=Math.max(0,Math.floor((utc(t)-utc(start))/28))}
+function keep(){try{store.start=key(start);localStorage.setItem(LS,JSON.stringify({start:store.start,done:[...done]}));return true}catch{return false}}
+
+$('ecg').innerHTML=Array.from({length:12},(_,i)=>{const x=600-i*50;return `<path class="beat" d="M${x} 42H${x-14}l-5 -8l-5 8l-4 6l-7 -42l-7 56l-4 -20H${x-50}"/>`}).join('');
+$('weeks').innerHTML=[0,1,2,3].map(w=>`<div class="row"><div class="wk"><span></span><small></small></div>${[0,1,2].map(s=>`<button class="c" data-w="${w}" data-s="${s}"><span></span><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="#3d0613" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}</div>`).join('');
+const cells=[...document.querySelectorAll('.c')], beats=[...document.querySelectorAll('.beat')], wks=[...document.querySelectorAll('.wk')];
+
+function draw(){
+  let n=0;
+  cells.forEach(c=>{const d=day(block*4+ +c.dataset.w,+c.dataset.s),k=key(d),on=done.has(k);n+=on;
+    c.dataset.k=k;c.setAttribute('aria-pressed',on);c.setAttribute('aria-label',DAYS[c.dataset.s]+' '+dm(d));
+    c.classList.toggle('today',k===today);c.firstChild.textContent=dm(d)});
+  wks.forEach((e,w)=>{const m=[0,1,2].filter(s=>done.has(key(day(block*4+w,s)))).length;
+    e.children[0].textContent='سيمانة '+(w+1);e.children[1].textContent=m===3?'كاملة':m+' من 3';e.classList.toggle('full',m===3)});
+  beats.forEach((b,i)=>b.classList.toggle('on',i<n));
+  $('n').textContent=n+' / 12';
+  $('range').textContent=dm(day(block*4,0))+' حتى '+dm(day(block*4+3,2));
+  $('prev').disabled=block===0;
+}
+$('weeks').addEventListener('click',e=>{const c=e.target.closest('.c');if(!c)return;const k=c.dataset.k;
+  done.has(k)?done.delete(k):done.add(k);
+  $('st').textContent=keep()?'محفوظ فالتيليفون ديالك':'ما تحفظش. حل الصفحة فالمتصفح العادي، ماشي فالوضع الخاص';draw()});
+$('prev').onclick=()=>{block--;draw()};
+$('next').onclick=()=>{block++;draw()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key(new Date())!==today){setup();draw()}});
+setup();draw();
+$('tip').hidden=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+}
+</script>
+</body>
+</html>
